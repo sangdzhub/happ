@@ -1,0 +1,441 @@
+[
+  {
+    "remarks": "KEZIS happ",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "hosts": {
+        "core-ak.freefiremobile.com": [
+          "118.69.16.30",
+          "118.69.16.9"
+        ],
+        "core-aw.freefiremobile.com": [
+          "13.227.185.105",
+          "13.227.185.113"
+        ],
+        "core-bs.freefiremobile.com": [
+          "112.197.23.66",
+          "112.197.23.67"
+        ],
+        "core-gmc.freefiremobile.com": [
+          "34.126.239.123"
+        ],
+        "dl-core.cdn.freefiremobile.com": [
+          "118.69.16.33",
+          "118.69.16.9"
+        ],
+        "dl.ak.freefiremobile.com": [
+          "118.69.16.30",
+          "118.69.16.32"
+        ],
+        "dl.aw.freefiremobile.com": [
+          "13.227.185.124",
+          "13.227.185.38"
+        ],
+        "dl.bs.freefiremobile.com": [
+          "112.197.23.66",
+          "112.197.23.67"
+        ],
+        "dl.cdn.freefiremobile.com": [
+          "118.69.16.31",
+          "118.69.16.33"
+        ],
+        "dl.gmc.freefiremobile.com": [
+          "34.104.35.84"
+        ],
+        "freefiremobile-a.akamaihd.net": [
+          "118.69.16.16",
+          "118.69.16.33"
+        ],
+        "version.ggwhitehawk.com": [
+          "202.81.119.1",
+          "202.81.119.11"
+        ],
+        "vnversion.ggpinkpenguin.com": [
+          "202.81.119.1",
+          "202.81.119.11"
+        ]
+      },
+      "servers": [
+        "1.1.1.1"
+      ],
+      "queryStrategy": "UseIP"
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        },
+        "sniffing": {
+          "enabled": true,
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "routeOnly": true
+        }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http",
+        "settings": {},
+        "sniffing": {
+          "enabled": true,
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "routeOnly": true
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "direct",
+        "protocol": "freedom",
+        "settings": {}
+      },
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "180.93.192.186",
+              "port": 443,
+              "users": [
+                {
+                  "id": "4d5b3ea7-fa31-4e65-8f51-244dc5b26a49",
+                  "encryption": "none"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "ws",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "server.zenithsolitude.store",
+            "allowInsecure": false,
+            "fingerprint": "chrome",
+            "alpn": [
+              "http/1.1"
+            ]
+          },
+          "wsSettings": {
+            "path": "/happ-tunnel",
+            "headers": {
+              "Host": "server.zenithsolitude.store"
+            }
+          }
+        }
+      }
+    ],
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "type": "field",
+          "ip": [
+            "10.0.0.0/8",
+            "100.64.0.0/10",
+            "127.0.0.0/8",
+            "169.254.0.0/16",
+            "172.16.0.0/12",
+            "192.0.0.0/24",
+            "192.0.2.0/24",
+            "192.88.99.0/24",
+            "192.168.0.0/16",
+            "198.18.0.0/15",
+            "198.51.100.0/24",
+            "203.0.113.0/24",
+            "224.0.0.0/4",
+            "239.255.255.250/32",
+            "255.255.255.255/32"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "full:server.zenithsolitude.store"
+          ],
+          "network": "tcp",
+          "port": "5560",
+          "outboundTag": "proxy"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "full:core-gmc.freefiremobile.com",
+            "full:dl.gmc.freefiremobile.com",
+            "full:core-aw.freefiremobile.com",
+            "full:dl.aw.freefiremobile.com",
+            "full:dl-core.cdn.freefiremobile.com",
+            "full:dl.cdn.freefiremobile.com",
+            "full:core-bs.freefiremobile.com",
+            "full:dl.bs.freefiremobile.com",
+            "full:freefiremobile-a.akamaihd.net",
+            "full:version.ggwhitehawk.com",
+            "full:vnversion.ggpinkpenguin.com",
+            "full:core-ak.freefiremobile.com",
+            "full:dl.ak.freefiremobile.com",
+            "full:loginbp.ppmainecoonghj.com",
+            "full:clientbp.ppmainecoonghj.com",
+            "regexp:(?i)^(?:core\\-gmc\\.freefiremobile\\.com|dl\\.gmc\\.freefiremobile\\.com|core\\-aw\\.freefiremobile\\.com|dl\\.aw\\.freefiremobile\\.com|dl\\-core\\.cdn\\.freefiremobile\\.com|dl\\.cdn\\.freefiremobile\\.com|core\\-bs\\.freefiremobile\\.com|dl\\.bs\\.freefiremobile\\.com|freefiremobile\\-a\\.akamaihd\\.net|version\\.ggwhitehawk\\.com|vnversion\\.ggpinkpenguin\\.com|core\\-ak\\.freefiremobile\\.com|dl\\.ak\\.freefiremobile\\.com|loginbp\\.ppmainecoonghj\\.com|clientbp\\.ppmainecoonghj\\.com)\\.$"
+          ],
+          "network": "tcp",
+          "port": "443",
+          "outboundTag": "proxy"
+        },
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "port": "53",
+          "balancerTag": "licensed-filter"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "full:100067.connect.garena.com",
+            "full:100067.msdk.garena.com",
+            "full:accounts.google.com",
+            "full:accounts.youtube.com",
+            "full:api-v3.baontq.xyz",
+            "full:api.twitter.com",
+            "full:auth.garena.com",
+            "full:client.common.freefiremobile.com",
+            "full:facebook.com",
+            "full:firebaseinstallations.googleapis.com",
+            "full:firebaselogging-pa.googleapis.com",
+            "full:graph.facebook.com",
+            "full:login.common.freefiremobile.com",
+            "full:oauth2.googleapis.com",
+            "full:oauthaccountmanager.googleapis.com",
+            "full:version.common.freefiremobile.com",
+            "domain:fbcdn.net",
+            "domain:googleapis.com",
+            "domain:googleusercontent.com",
+            "domain:gstatic.com",
+            "regexp:(?i)^(?:100067\\.connect\\.garena\\.com|100067\\.msdk\\.garena\\.com|accounts\\.google\\.com|accounts\\.youtube\\.com|api\\-v3\\.baontq\\.xyz|api\\.twitter\\.com|auth\\.garena\\.com|client\\.common\\.freefiremobile\\.com|facebook\\.com|firebaseinstallations\\.googleapis\\.com|firebaselogging\\-pa\\.googleapis\\.com|graph\\.facebook\\.com|login\\.common\\.freefiremobile\\.com|oauth2\\.googleapis\\.com|oauthaccountmanager\\.googleapis\\.com|version\\.common\\.freefiremobile\\.com|(?:.*\\.)?(?:fbcdn\\.net|googleapis\\.com|googleusercontent\\.com|gstatic\\.com))\\.$"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "full:100067.connect.goapi.io",
+            "full:100067.msdk.gopapi.io",
+            "full:attr.appsflyer.com",
+            "full:bdversion.ggbluefox.com",
+            "full:cdn-settings.appsflyersdk.com",
+            "full:cdn.garenanow.com",
+            "full:cdn.gxx.garenanow.com",
+            "full:client.advance.freefiremobile.com",
+            "full:client.ind.freefiremobile.com",
+            "full:com.dst.freefireth.indonesia",
+            "full:com.dst.freefireth.singapore",
+            "full:com.dst.freefireth.vn",
+            "full:com.dts.freefireth",
+            "full:com.dts.freefireth.unitywebviewactivity",
+            "full:com.garenanow",
+            "full:com.garenanow.grtc.dr.ff",
+            "full:common.freefiremobile.com",
+            "full:crystalroyale.ff.garena.co.id",
+            "full:dl.aw.freefiremobile.com",
+            "full:dl.castle.freefiremobile.com",
+            "full:dl.cdn.freefiremobile.com",
+            "full:dl.ctl.freefiremobile.com",
+            "full:dl.ctlin.freefiremobile.com",
+            "full:dl.cvs.freefiremobile.com",
+            "full:dl.dir.freefiremobile.com",
+            "full:dl.garenanow.com",
+            "full:dl.gcp.freefiremobile.com",
+            "full:dl.gmc.freefiremobile.com",
+            "full:dl.hdltw.garenanow.com",
+            "full:dl.hw.freefiremobile.com",
+            "full:dl.ks.freefiremobile.com",
+            "full:dl.listdl.com",
+            "full:dynamic-config-api.appsflyer.com",
+            "full:ff.data.garena.com",
+            "full:ff.data.garena.indonesia",
+            "full:ff.data.garena.singapore",
+            "full:ff.data.garena.vn",
+            "full:ff.dr.grtc.garenanow.com",
+            "full:ff.garena.com",
+            "full:ff.garena.indonesia",
+            "full:ff.garena.singapore",
+            "full:ff.garena.vn",
+            "full:ff.rtc.grtc.garenanow.com",
+            "full:ff.sdk.grtc.garenanow.com",
+            "full:ffguide.garena",
+            "full:ffguide.garena.com",
+            "full:firebase-settings.crashlytics.com",
+            "full:freefire.diamond.170",
+            "full:gcdsdk.appsflyer.com",
+            "full:gin.freefiremobile.com",
+            "full:hotro.ff.garena.indonesia",
+            "full:hotro.ff.garena.singapore",
+            "full:hotro.ff.garena.vn",
+            "full:id.event.freefiremobile.com",
+            "full:id.network.freefiremobile.com",
+            "full:launches.appsflyer.com",
+            "full:skadsdk.appsflyer.com",
+            "full:squadpass.sea.freefiremobile.com",
+            "domain:account.test.garena.com",
+            "domain:admin.cloudctrl.cros.garena.com",
+            "domain:admin.data.garenanow.com",
+            "domain:adv.gin.freefiremobile.com",
+            "domain:af.datacollector.sea.data.garenanow.com",
+            "domain:antibancheat.garena.com",
+            "domain:anticheat.garena.com",
+            "domain:anticheatexpert.com",
+            "domain:antihack.staging.vn.gametech.garenanow.com",
+            "domain:aovcloud.garena.com",
+            "domain:api.data.garenanow.com",
+            "domain:api.mochaplatform.staging.ind.data.garenanow.com",
+            "domain:appsflyer.com",
+            "domain:asia.cschannel.anticheatexpert.com",
+            "domain:ban.garena.com",
+            "domain:blackcloud.web.test.freefiremobile.com",
+            "domain:bugly-aos.cros.garena.com",
+            "domain:bugly-ios.cros.garena.com",
+            "domain:cloud2.gsdk.proximabeta.com",
+            "domain:console.intl.anticheatexpert.com",
+            "domain:court.anticheatexpert.com",
+            "domain:crashreportv3.garenanow.com",
+            "domain:creditappeal.ind.freefiremobile.com",
+            "domain:creditappeal.sea.freefiremobile.com",
+            "domain:cschannel.anticheatexpert.com",
+            "domain:csoversea.castle.freefiremobile.com",
+            "domain:ctp.anticheatexpert.com",
+            "domain:dashboard.web.test.freefiremobile.com",
+            "domain:defender.anticheatexpert.com",
+            "domain:defender1.anticheatexpert.com",
+            "domain:downcloud.anticheatexpert.com",
+            "domain:downintl.anticheatexpert.com",
+            "domain:ff.co.id",
+            "domain:ff.garena.com",
+            "domain:ffarena.championship.garena.com",
+            "domain:ffcommunity.web.test.freefiremobile.com",
+            "domain:ffguide.garena.com",
+            "domain:ffpl.garena.com",
+            "domain:ffsupport.garena.com",
+            "domain:freefiremobile.com",
+            "domain:freefireth.com",
+            "domain:gac.garenanow.com",
+            "domain:gameguardian.net",
+            "domain:gamesecurity.garenanow.com",
+            "domain:gamesecurity.sea.freefiremobile.com",
+            "domain:gamesecurity.us.freefiremobile.com",
+            "domain:garenaapp.garenanow.com",
+            "domain:garenanow.com",
+            "domain:gopapi.io",
+            "domain:gsdk.proximabeta.com",
+            "domain:hacker.us.freefiremobile.com",
+            "domain:hotro.ff.garena.vn",
+            "domain:idata.cros.garena.com",
+            "domain:idconfig.gloud.qq.com",
+            "domain:idevent.ggblueshark.com",
+            "domain:influencer-tracking.ff.garena.vn",
+            "domain:inner.downcloud.anticheatexpert.com",
+            "domain:intl.acekeeper.anticheatexpert.com",
+            "domain:intltest.acekeeper.anticheatexpert.com",
+            "domain:kelly-photo-service.staging.vn.gametech.garenanow.com",
+            "domain:listdl.com",
+            "domain:login.auth.anticheatexpert.com",
+            "domain:monitor.in.test.gop.garenanow.com",
+            "domain:msdk.cros.garena.com",
+            "domain:my.backup.vthl.garena.vn",
+            "domain:nj.cschannel.anticheatexpert.com",
+            "domain:origin-videotw.gxx.garenanow.com",
+            "domain:portscan.noc.garena.com",
+            "domain:proximabeta.com",
+            "domain:quandoan.ff.garena.vn",
+            "domain:rankguide.freefireindiamobile.com",
+            "domain:rankguide.sea.freefiremobile.com",
+            "domain:rankguide.us.freefiremobile.com",
+            "domain:rankguide.web.test.freefiremobile.com",
+            "domain:relaunch.web.test.freefiremobile.com",
+            "domain:report.garena.com",
+            "domain:sdk.garena.com",
+            "domain:security.garena.com",
+            "domain:security.garena.vn",
+            "domain:securitymanage.web.test.freefiremobile.com",
+            "domain:sg.appinfo.garenanow.com",
+            "domain:shell-bk.intl.anticheatexpert.com",
+            "domain:shell.intl.anticheatexpert.com",
+            "domain:squadpass.sea.garena.vn",
+            "domain:sss.security.garenanow.com",
+            "domain:test-admin.daoju.cros.garena.com",
+            "domain:test-deploy-sh.web.test.freefiremobile.com",
+            "domain:test.apiadmin.garenanow.com",
+            "domain:test.app.sgp.ibox.anticheatexpert.com",
+            "domain:test.appgz.ibox.anticheatexpert.com",
+            "domain:test.castle.api.freefiremobile.com",
+            "domain:test.downcloud.anticheatexpert.com",
+            "domain:test.downintl.anticheatexpert.com",
+            "domain:test.inner.downcloud.anticheatexpert.com",
+            "domain:testadmin.data.garenanow.com",
+            "domain:testappinfo.garenanow.com",
+            "domain:testgameservice.garena.com",
+            "domain:tqos.anticheatexpert.com",
+            "domain:transify.web.test.freefiremobile.com",
+            "domain:ucl.fconline.garena.vn",
+            "domain:us.cloud.anticheatexpert.com",
+            "domain:us.console.cloud.anticheatexpert.com",
+            "domain:us.console.intl.anticheatexpert.com",
+            "domain:user.data.garena.com",
+            "domain:vault.security.garenanow.com",
+            "domain:vnevent.ggblueshark.com",
+            "domain:www.anticheat.garena.com",
+            "domain:yomost.ff.garena.vn",
+            "regexp:(?i)^(?:100067\\.connect\\.goapi\\.io|100067\\.msdk\\.gopapi\\.io|attr\\.appsflyer\\.com|bdversion\\.ggbluefox\\.com|cdn\\-settings\\.appsflyersdk\\.com|cdn\\.garenanow\\.com|cdn\\.gxx\\.garenanow\\.com|client\\.advance\\.freefiremobile\\.com|client\\.ind\\.freefiremobile\\.com|com\\.dst\\.freefireth\\.indonesia|com\\.dst\\.freefireth\\.singapore|com\\.dst\\.freefireth\\.vn|com\\.dts\\.freefireth|com\\.dts\\.freefireth\\.unitywebviewactivity|com\\.garenanow|com\\.garenanow\\.grtc\\.dr\\.ff|common\\.freefiremobile\\.com|crystalroyale\\.ff\\.garena\\.co\\.id|dl\\.aw\\.freefiremobile\\.com|dl\\.castle\\.freefiremobile\\.com|dl\\.cdn\\.freefiremobile\\.com|dl\\.ctl\\.freefiremobile\\.com|dl\\.ctlin\\.freefiremobile\\.com|dl\\.cvs\\.freefiremobile\\.com|dl\\.dir\\.freefiremobile\\.com|dl\\.garenanow\\.com|dl\\.gcp\\.freefiremobile\\.com|dl\\.gmc\\.freefiremobile\\.com|dl\\.hdltw\\.garenanow\\.com|dl\\.hw\\.freefiremobile\\.com|dl\\.ks\\.freefiremobile\\.com|dl\\.listdl\\.com|dynamic\\-config\\-api\\.appsflyer\\.com|ff\\.data\\.garena\\.com|ff\\.data\\.garena\\.indonesia|ff\\.data\\.garena\\.singapore|ff\\.data\\.garena\\.vn|ff\\.dr\\.grtc\\.garenanow\\.com|ff\\.garena\\.com|ff\\.garena\\.indonesia|ff\\.garena\\.singapore|ff\\.garena\\.vn|ff\\.rtc\\.grtc\\.garenanow\\.com|ff\\.sdk\\.grtc\\.garenanow\\.com|ffguide\\.garena|ffguide\\.garena\\.com|firebase\\-settings\\.crashlytics\\.com|freefire\\.diamond\\.170|gcdsdk\\.appsflyer\\.com|gin\\.freefiremobile\\.com|hotro\\.ff\\.garena\\.indonesia|hotro\\.ff\\.garena\\.singapore|hotro\\.ff\\.garena\\.vn|id\\.event\\.freefiremobile\\.com|id\\.network\\.freefiremobile\\.com|launches\\.appsflyer\\.com|skadsdk\\.appsflyer\\.com|squadpass\\.sea\\.freefiremobile\\.com|(?:.*\\.)?(?:account\\.test\\.garena\\.com|admin\\.cloudctrl\\.cros\\.garena\\.com|admin\\.data\\.garenanow\\.com|adv\\.gin\\.freefiremobile\\.com|af\\.datacollector\\.sea\\.data\\.garenanow\\.com|antibancheat\\.garena\\.com|anticheat\\.garena\\.com|anticheatexpert\\.com|antihack\\.staging\\.vn\\.gametech\\.garenanow\\.com|aovcloud\\.garena\\.com|api\\.data\\.garenanow\\.com|api\\.mochaplatform\\.staging\\.ind\\.data\\.garenanow\\.com|appsflyer\\.com|asia\\.cschannel\\.anticheatexpert\\.com|ban\\.garena\\.com|blackcloud\\.web\\.test\\.freefiremobile\\.com|bugly\\-aos\\.cros\\.garena\\.com|bugly\\-ios\\.cros\\.garena\\.com|cloud2\\.gsdk\\.proximabeta\\.com|console\\.intl\\.anticheatexpert\\.com|court\\.anticheatexpert\\.com|crashreportv3\\.garenanow\\.com|creditappeal\\.ind\\.freefiremobile\\.com|creditappeal\\.sea\\.freefiremobile\\.com|cschannel\\.anticheatexpert\\.com|csoversea\\.castle\\.freefiremobile\\.com|ctp\\.anticheatexpert\\.com|dashboard\\.web\\.test\\.freefiremobile\\.com|defender\\.anticheatexpert\\.com|defender1\\.anticheatexpert\\.com|downcloud\\.anticheatexpert\\.com|downintl\\.anticheatexpert\\.com|ff\\.co\\.id|ff\\.garena\\.com|ffarena\\.championship\\.garena\\.com|ffcommunity\\.web\\.test\\.freefiremobile\\.com|ffguide\\.garena\\.com|ffpl\\.garena\\.com|ffsupport\\.garena\\.com|freefiremobile\\.com|freefireth\\.com|gac\\.garenanow\\.com|gameguardian\\.net|gamesecurity\\.garenanow\\.com|gamesecurity\\.sea\\.freefiremobile\\.com|gamesecurity\\.us\\.freefiremobile\\.com|garenaapp\\.garenanow\\.com|garenanow\\.com|gopapi\\.io|gsdk\\.proximabeta\\.com|hacker\\.us\\.freefiremobile\\.com|hotro\\.ff\\.garena\\.vn|idata\\.cros\\.garena\\.com|idconfig\\.gloud\\.qq\\.com|idevent\\.ggblueshark\\.com|influencer\\-tracking\\.ff\\.garena\\.vn|inner\\.downcloud\\.anticheatexpert\\.com|intl\\.acekeeper\\.anticheatexpert\\.com|intltest\\.acekeeper\\.anticheatexpert\\.com|kelly\\-photo\\-service\\.staging\\.vn\\.gametech\\.garenanow\\.com|listdl\\.com|login\\.auth\\.anticheatexpert\\.com|monitor\\.in\\.test\\.gop\\.garenanow\\.com|msdk\\.cros\\.garena\\.com|my\\.backup\\.vthl\\.garena\\.vn|nj\\.cschannel\\.anticheatexpert\\.com|origin\\-videotw\\.gxx\\.garenanow\\.com|portscan\\.noc\\.garena\\.com|proximabeta\\.com|quandoan\\.ff\\.garena\\.vn|rankguide\\.freefireindiamobile\\.com|rankguide\\.sea\\.freefiremobile\\.com|rankguide\\.us\\.freefiremobile\\.com|rankguide\\.web\\.test\\.freefiremobile\\.com|relaunch\\.web\\.test\\.freefiremobile\\.com|report\\.garena\\.com|sdk\\.garena\\.com|security\\.garena\\.com|security\\.garena\\.vn|securitymanage\\.web\\.test\\.freefiremobile\\.com|sg\\.appinfo\\.garenanow\\.com|shell\\-bk\\.intl\\.anticheatexpert\\.com|shell\\.intl\\.anticheatexpert\\.com|squadpass\\.sea\\.garena\\.vn|sss\\.security\\.garenanow\\.com|test\\-admin\\.daoju\\.cros\\.garena\\.com|test\\-deploy\\-sh\\.web\\.test\\.freefiremobile\\.com|test\\.apiadmin\\.garenanow\\.com|test\\.app\\.sgp\\.ibox\\.anticheatexpert\\.com|test\\.appgz\\.ibox\\.anticheatexpert\\.com|test\\.castle\\.api\\.freefiremobile\\.com|test\\.downcloud\\.anticheatexpert\\.com|test\\.downintl\\.anticheatexpert\\.com|test\\.inner\\.downcloud\\.anticheatexpert\\.com|testadmin\\.data\\.garenanow\\.com|testappinfo\\.garenanow\\.com|testgameservice\\.garena\\.com|tqos\\.anticheatexpert\\.com|transify\\.web\\.test\\.freefiremobile\\.com|ucl\\.fconline\\.garena\\.vn|us\\.cloud\\.anticheatexpert\\.com|us\\.console\\.cloud\\.anticheatexpert\\.com|us\\.console\\.intl\\.anticheatexpert\\.com|user\\.data\\.garena\\.com|vault\\.security\\.garenanow\\.com|vnevent\\.ggblueshark\\.com|www\\.anticheat\\.garena\\.com|yomost\\.ff\\.garena\\.vn))\\.$"
+          ],
+          "balancerTag": "licensed-filter"
+        },
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "port": "10,50,100,123,553,1234,3482,5001,5002,5003,5004,6006,6674,6800,7006,7008,8001,8008,8011,8012,8013,8014,8015,8016,8080,8081,8085,8700,9031,18082,20000,31003,39698,39699,39800,39801,50000",
+          "balancerTag": "licensed-filter"
+        },
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "outboundTag": "direct"
+        }
+      ],
+      "balancers": [
+        {
+          "tag": "licensed-filter",
+          "selector": [
+            "proxy"
+          ],
+          "strategy": {
+            "type": "leastPing"
+          }
+        }
+      ]
+    },
+    "observatory": {
+      "subjectSelector": [
+        "proxy"
+      ],
+      "probeUrl": "https://server.zenithsolitude.store:5560/filter-probe",
+      "probeInterval": "2s",
+      "enableConcurrency": true
+    }
+  }
+]
